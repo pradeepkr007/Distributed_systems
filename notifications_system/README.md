@@ -1,6 +1,6 @@
 # Scalable Multi-Channel Notification System (Docker + Python + ClickHouse)
 
-A runnable, multi-container Python implementation of the **Principal Engineer Notification System Design**, built to run on **MacBook (Apple Silicon `arm64` & Intel `amd64`)** and pushable to **Docker Hub** via `docker buildx`.
+A runnable, multi-container Python implementation of the **Distributed Notification System**, built to run on **Docker Hub** via `docker buildx`.
 
 ---
 
