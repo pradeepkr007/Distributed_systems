@@ -7,12 +7,10 @@ This repo serves as a personal sandbox for building things from scratch, breakin
 ---
 
 ## 🎯 Goals & Focus Areas
-
-* **Consensus & Coordination:** Raft, Paxos, leader election, distributed locks.
-* **Storage & Replication:** Key-value stores, write-ahead logs (WAL), consistent hashing, sharding, quorum reads/writes.
 * **Messaging & Streaming:** Pub/Sub brokers, message queues, event-driven architectures.
 * **Resilience & Fault Tolerance:** Rate limiters, circuit breakers, gossip protocols, failure detectors.
-* **Time & Ordering:** Lamport timestamps, vector clocks, Hybrid Logical Clocks (HLC).
+* **Storage & Replication:** Key-value stores, write-ahead logs (WAL), consistent hashing, sharding, quorum reads/writes.
+
 
 ---
 
@@ -22,10 +20,8 @@ This repo serves as a personal sandbox for building things from scratch, breakin
 
 | Directory | Topic / Concept | Description | Status |
 | :--- | :--- | :--- | :--- |
-| [`/consistent-hashing`](./consistent-hashing) | Partitioning | Implementation of a hash ring with virtual nodes. | ✅ Complete |
-| [`/raft-consensus`](./raft-consensus) | Consensus | Basic leader election and log replication prototype. | 🚧 In Progress |
-| [`/rate-limiter`](./rate-limiter) | Traffic Control | Token bucket and sliding window rate limiters. | 📝 Planned |
-| [`/kv-store`](./kv-store) | Storage Engine | Simple LSM-tree / WAL-backed key-value store. | 📝 Planned |
+| [`/notifications_system`](./notifications_system) | Partitioning / Queuing / Load Handling | Implementation of a distributed scalable notification system. | ✅ Complete |
+
 
 *(Note: Update this table as new folders are added!)*
 
@@ -33,9 +29,9 @@ This repo serves as a personal sandbox for building things from scratch, breakin
 
 ## 🛠️ Tech Stack & Tools
 
-* **Languages:** `[e.g., Go, Rust, Python, Java]`
-* **Communication:** `[e.g., gRPC, Protobuf, Raw TCP/UDP, HTTP/REST]`
-* **Infrastructure / Testing:** `[e.g., Docker, Docker Compose, Chaos Mesh]`
+* **Languages:** `[ Python, Java]`
+* **Communication:** `[ HTTP/REST]`
+* **Infrastructure / Testing:** `[ Docker Compose ]`
 
 ---
 
