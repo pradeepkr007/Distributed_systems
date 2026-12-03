@@ -1,0 +1,34 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+2026-12-02 05:06:15,045 [kafka.conn] INFO: <BrokerConnection node_id=bootstrap-0 host=kafka:9092 <connecting> [IPv4 ('172.21.0.6', 9092)]>: connecting to kafka:9092 [('172.21.0.6', 9092) IPv4]
+2026-12-02 05:06:15,046 [kafka.conn] INFO: Probing node bootstrap-0 broker version
+2026-12-02 05:06:15,046 [kafka.conn] INFO: <BrokerConnection node_id=bootstrap-0 host=kafka:9092 <connecting> [IPv4 ('172.21.0.6', 9092)]>: Connection complete.
+2026-12-02 05:06:15,147 [kafka.conn] INFO: Broker version identified as 2.6.0
+2026-12-02 05:06:15,147 [kafka.conn] INFO: Set configuration api_version=(2, 6, 0) to skip auto check_version requests on startup
+2026-12-02 05:06:15,147 [kafka.conn] INFO: Probing node bootstrap-0 broker version
+2026-12-02 05:06:15,248 [kafka.conn] INFO: Broker version identified as 2.6.0
+2026-12-02 05:06:15,249 [kafka.conn] INFO: Set configuration api_version=(2, 6, 0) to skip auto check_version requests on startup
+2026-12-02 05:06:15,251 [kafka.conn] INFO: <BrokerConnection node_id=1 host=kafka:9092 <connecting> [IPv4 ('172.21.0.6', 9092)]>: connecting to kafka:9092 [('172.21.0.6', 9092) IPv4]
+2026-12-02 05:06:15,251 [kafka.conn] INFO: Probing node 1 broker version
+2026-12-02 05:06:15,251 [kafka.conn] INFO: <BrokerConnection node_id=1 host=kafka:9092 <connecting> [IPv4 ('172.21.0.6', 9092)]>: Connection complete.
+2026-12-02 05:06:15,251 [kafka.conn] INFO: <BrokerConnection node_id=bootstrap-0 host=kafka:9092 <connected> [IPv4 ('172.21.0.6', 9092)]>: Closing connection. 
+2026-12-02 05:06:15,353 [kafka.conn] INFO: Broker version identified as 2.6.0
+2026-12-02 05:06:15,353 [kafka.conn] INFO: Set configuration api_version=(2, 6, 0) to skip auto check_version requests on startup
+2026-12-02 05:06:15,355 [kafka.conn] INFO: <BrokerConnection node_id=1 host=kafka:9092 <connected> [IPv4 ('172.21.0.6', 9092)]>: Closing connection. 
+2026-12-02 05:06:15,355 [shared.kafka] INFO: Kafka topics verified: ['notification-created', 'delivery-ready', 'delivery-retry', 'delivery-events', 'notification-read', 'delivery-dlq']
+2026-12-02 05:06:15,355 [kafka.conn] INFO: <BrokerConnection node_id=bootstrap-0 host=kafka:9092 <connecting> [IPv4 ('172.21.0.6', 9092)]>: connecting to kafka:9092 [('172.21.0.6', 9092) IPv4]
+2026-12-02 05:06:15,355 [kafka.conn] INFO: Probing node bootstrap-0 broker version
+2026-12-02 05:06:15,356 [kafka.conn] INFO: <BrokerConnection node_id=bootstrap-0 host=kafka:9092 <connecting> [IPv4 ('172.21.0.6', 9092)]>: Connection complete.
+2026-12-02 05:06:15,463 [kafka.conn] INFO: Broker version identified as 2.6.0
+2026-12-02 05:06:15,463 [kafka.conn] INFO: Set configuration api_version=(2, 6, 0) to skip auto check_version requests on startup
+2026-12-02 05:06:15,463 [ingestion-api] INFO: Ingestion API ready.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-02 05:11:15,520 [kafka.conn] INFO: <BrokerConnection node_id=1 host=kafka:9092 <connecting> [IPv4 ('172.21.0.6', 9092)]>: connecting to kafka:9092 [('172.21.0.6', 9092) IPv4]
+2026-12-02 05:11:15,520 [kafka.conn] INFO: <BrokerConnection node_id=1 host=kafka:9092 <connecting> [IPv4 ('172.21.0.6', 9092)]>: Connection complete.
+2026-12-02 05:11:15,520 [kafka.conn] INFO: <BrokerConnection node_id=bootstrap-0 host=kafka:9092 <connected> [IPv4 ('172.21.0.6', 9092)]>: Closing connection. 
+2026-12-02 06:39:16,311 [kafka.client] INFO: Closing idle connection 1, last active 780723 ms ago
+2026-12-02 06:39:16,313 [kafka.conn] INFO: <BrokerConnection node_id=1 host=kafka:9092 <connected> [IPv4 ('172.21.0.6', 9092)]>: Closing connection. 
+2026-12-02 06:39:16,368 [kafka.conn] INFO: <BrokerConnection node_id=1 host=kafka:9092 <connecting> [IPv4 ('172.21.0.6', 9092)]>: connecting to kafka:9092 [('172.21.0.6', 9092) IPv4]
+2026-12-02 06:39:16,369 [kafka.conn] INFO: <BrokerConnection node_id=1 host=kafka:9092 <connecting> [IPv4 ('172.21.0.6', 9092)]>: Connection complete.
+
