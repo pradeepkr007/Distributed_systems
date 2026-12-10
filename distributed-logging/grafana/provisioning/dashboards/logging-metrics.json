@@ -1,0 +1,107 @@
+{
+  "title": "Distributed Logging - ClickHouse Observability",
+  "uid": "dist-logging-metrics",
+  "timezone": "browser",
+  "schemaVersion": 38,
+  "version": 2,
+  "refresh": "5s",
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Service Error Rate (%)",
+      "type": "timeseries",
+      "gridPos": { "h": 9, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-uid" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 0.2 }
+            ]
+          },
+          "custom": {
+            "thresholdsStyle": { "mode": "line" }
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": 0,
+          "queryType": "sql",
+          "rawSql": "SELECT window_end AS time, service, sum(error_count) / sum(total_logs) AS error_rate FROM observability.service_metrics_mv WHERE $__timeFilter(window_end) GROUP BY window_end, service ORDER BY window_end ASC;"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Average Latency (ms)",
+      "type": "timeseries",
+      "gridPos": { "h": 9, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-uid" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": 0,
+          "queryType": "sql",
+          "rawSql": "SELECT window_end AS time, service, sum(total_latency_ms) / sum(total_logs) AS avg_latency_ms FROM observability.service_metrics_mv WHERE $__timeFilter(window_end) GROUP BY window_end, service ORDER BY window_end ASC;"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Processed Logs per 10s Window",
+      "type": "barchart",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 9 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-uid" },
+      "targets": [
+        {
+          "refId": "A",
+          "format": 0,
+          "queryType": "sql",
+          "rawSql": "SELECT window_end AS time, service, sum(total_logs) AS total_logs FROM observability.service_metrics_mv WHERE $__timeFilter(window_end) GROUP BY window_end, service ORDER BY window_end ASC;"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Total Errors by Service",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 9 },
+      "datasource": { "type": "grafana-clickhouse-datasource", "uid": "clickhouse-uid" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 5 },
+              { "color": "red", "value": 20 }
+            ]
+          }
+        }
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": 1,
+          "queryType": "sql",
+          "rawSql": "SELECT service, sum(error_count) AS total_errors FROM observability.service_metrics_mv WHERE $__timeFilter(window_end) GROUP BY service;"
+        }
+      ]
+    }
+  ]
+}
