@@ -21,6 +21,7 @@ This repo serves as a personal sandbox for building things from scratch, breakin
 | Directory | Topic / Concept | Description | Status |
 | :--- | :--- | :--- | :--- |
 | [`/notifications_system`](./notifications_system) | Partitioning / Queuing / Load Handling | Implementation of a distributed scalable notification system. | ✅ Complete |
+| [`/distributed-logging`](./distributed-logging) | Partitioning / Queuing / Load Handling | Implementation of a distributed Logging system. | ✅ Complete |
 
 
 *(Note: Update this table as new folders are added!)*
