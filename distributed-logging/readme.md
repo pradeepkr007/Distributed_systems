@@ -4,102 +4,47 @@ A containerized, microservice-based implementation of a **Distributed Logging Sy
 
 ---
 
-distributed-logging/
-├── docker-compose.yml
-├── README.md
-├── gateway/
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   └── app.py
-├── microservices/
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   └── service.py
-├── log-agent/
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   └── agent.py
-├── stream-processor/
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   └── processor.py
-├── admin-dashboard/
-│   ├── Dockerfile
-│   ├── requirements.txt
-│   └── dashboard.py
-└── client-generator/
-    ├── Dockerfile
-    ├── requirements.txt
-    └── generator.py
-
 ## System Architecture
+```mermaid
+flowchart LR
+    subgraph Request["Request flow"]
+        Generator["Client Generator"] --> Gateway["API Gateway<br/>assigns correlation ID"]
+        Gateway --> Auth["Auth Service"]
+        Auth --> Payment["Payment Service"]
+    end
 
-```text
-+-------------------+       +-------------------+       +--------------------+
+    subgraph Collection["Log collection and processing"]
+        LogFiles[("Shared JSON log volume")]
+        Agent["Log Agent<br/>tails files and masks PII"]
+        Kafka["Kafka<br/>logs.raw"]
+        Zookeeper["ZooKeeper"]
+        Processor["Stream Processor<br/>filters DEBUG and enriches logs"]
 
-|  Client Generator | ----> |    API Gateway    | ----> |    Auth Service    |
-+-------------------+       | (Correlation ID)  |       +--------------------+
-                            +-------------------+                 |
-                                                                  v
-                                                        +--------------------+
+        Auth --> LogFiles
+        Payment --> LogFiles
+        LogFiles --> Agent
+        Agent --> Kafka
+        Zookeeper -. coordinates .-> Kafka
+        Kafka --> Processor
+    end
 
-                                                        |  Payment Service   |
-                                                        +--------------------+
-                                                                  |
-                                                     (Writes local JSON logs)
-                                                                  v
-                                                        +--------------------+
+    subgraph Storage["Storage"]
+        ClickHouse[("ClickHouse<br/>logs and materialized metrics")]
+        MinIO[("MinIO<br/>Parquet archive")]
+        Processor -->|"batched log inserts"| ClickHouse
+        Processor -->|"Parquet batches"| MinIO
+    end
 
-                                                        |     Log Agent      |
-                                                        | (Tail & Mask PII)  |
-                                                        +--------------------+
-                                                                  |
-                                                            (Topic: logs.raw)
-                                                                  v
-                                                        +--------------------+
+    subgraph Observability["Querying and alerting"]
+        Dashboard["Admin Dashboard"]
+        Grafana["Grafana"]
+        Webhook["Webhook Receiver"]
 
-                                                        |    Apache Kafka    |
-                                                        | (Durable Buffer)   |
-                                                        +--------------------+
-                                                                  |
-                                                                  v
-                                                        +--------------------+
-
-                                                        |  Stream Processor  |
-                                                        |  (Filter & Enrich) |
-                                                        +--------------------+
-                                                         /                  \
-                                      (Hot Search &     /                    \ (Cold Parquet
-                                        Metrics)       v                      v   Archive)
-                                        +------------------------------+   +---------------+
-
-                                        |          ClickHouse          |   |  MinIO (S3)   |
-                                        | - logs (Bloom Filter Search) |   |  (Parquet)    |
-                                        | - service_metrics_mv (TSDB)  |   +---------------+
-                                        +------------------------------+           |
-
-                                               |                |                  |
-                                    (SQL Queries)         (Metrics & Alerts)       |
-
-                                               |                v                  |
-                                               |       +----------------+          |
-                                               |       |    Grafana     |          |
-                                               |       | (Provisioned)  |          |
-                                               |       +----------------+          |
-                                               |                |                  |
-                                               |       (Webhook >20% Err)          |
-                                               |                v                  |
-                                               |       +----------------+          |
-                                               |       |    Webhook     |          |
-                                               |       |    Receiver    |          |
-                                               |       +----------------+          |
-                                               \                |                 /
-                                                v               v                v
-                                                +--------------------------------+
-
-                                                |        Admin Dashboard         |
-                                                |    (Search, Trace & S3 UI)     |
-                                                +--------------------------------+
+        Dashboard -->|"search and trace queries"| ClickHouse
+        Dashboard -->|"browse archive"| MinIO
+        Grafana -->|"metrics and alert queries"| ClickHouse
+        Grafana -->|"alert webhook"| Webhook
+    end
 ```
 
 ---
